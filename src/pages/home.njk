@@ -132,9 +132,6 @@ eleventyComputed:
     <div class="studio__text">
       <p class="mono soft" id="studio-label">{{ t.studio.label }}</p>
       <p class="studio__statement">{{ t.studio.statement }}<sup class="mono mono--plain accent">1</sup></p>
-      {%- if t.studio.statementMore %}
-      <p class="studio__more">{{ t.studio.statementMore }}</p>
-      {%- endif %}
       <p class="studio__note mono mono--plain soft"><span class="accent">1</span> {{ t.studio.note }}</p>
       <div class="xp" aria-label="{{ t.studio.xpLabel }}">
         {%- for x in t.studio.xp %}
