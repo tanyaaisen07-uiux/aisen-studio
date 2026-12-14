@@ -2,7 +2,6 @@
 <footer class="site-footer">
   <div class="container site-footer__inner">
     <span>{{ t.footer.rights | replace("{year}", "" | year) }}</span>
-    <span>{{ t.footer.signature }}</span>
     {%- if site.languages.length > 1 %}
     <span class="lang-switch lang-switch--inline">
       {%- for l in site.languages %}
