@@ -1,28 +1,28 @@
 /* ==========================================================================
    Aisen Studio · дизайн-токены
-   Палитра: светлая и тёмная тема, пять акцентных цветов на выбор.
+   Палитра Identity v1.0: светлая и тёмная тема, один акцент Burgundy, второй Dusty Blue.
    Все цвета, шрифты, размеры и движение задаются только здесь.
    ========================================================================== */
 
 :root {
-  /* Капля: одна форма для всех размеров */
-  --drop-radius: 50% 50% 50% 0;
-  /* Палитра: светлая тема. Акцент выбирается из пяти цветов (data-accent). */
-  --a-fill: #9BE7C4;        /* заливки на светлой теме */
-  --a-deep: #0B7A55;        /* акцентный текст и линии на светлой теме */
-  --a-neon: #3DFFB0;        /* акцент на тёмной теме */
-  --milk: #FFFFFF;          /* основной фон */
-  --paper: #F6F6F4;         /* карточки, подложки */
-  --graphite: #151917;      /* текст, кнопки */
-  --text-soft: #3A423E;     /* вторичный текст */
-  --line: #7B837E;          /* только линии */
+  /* Identity v1.0 (брендбук Aisen Studio v3): Warm Ivory, Graphite, Burgundy, Dusty Blue */
+  --drop-radius: 0;          /* капля выведена из системы */
+  --a-fill: #773D48;         /* Burgundy: заливки (кнопки при наведении, плашки) */
+  --a-deep: #773D48;         /* Burgundy: акцентный текст и линии на светлой теме */
+  --a-neon: #D9A3AD;         /* Burgundy Light: акцентный текст на тёмной теме */
+  --blue: #5B6B8C;           /* Dusty Blue: второй акцент, кольцо фокуса */
+  --milk: #F5F0E9;           /* Warm Ivory: основной фон */
+  --paper: #ECE6DC;          /* Ivory Surface: карточки, подложки */
+  --graphite: #202020;       /* Graphite: текст, кнопки */
+  --text-soft: #4A4A4A;      /* вторичный текст */
+  --line: #8A8378;           /* линии и рамки полей */
   --accent-text: var(--a-deep);
   --accent-fill: var(--a-fill);
-  --on-accent: #151917;     /* текст на акцентной заливке */
-  --dark-bg: #151917;       /* тёмные секции */
-  --dark-fg: #FFFFFF;
+  --on-accent: #F5F0E9;      /* Ivory на Burgundy */
+  --dark-bg: #202020;        /* тёмные секции */
+  --dark-fg: #F5F0E9;
   --terracotta: var(--accent-text);      /* историческое имя: акцентный текст */
-  --terracotta-light: var(--a-fill);     /* подписи на тёмных секциях */
+  --terracotta-light: #D9A3AD;           /* подписи на тёмных секциях: Burgundy Light */
 
   /* Семантика */
   --color-bg: var(--milk);
@@ -35,14 +35,15 @@
   --color-rule: color-mix(in srgb, var(--graphite) 32%, transparent);
   --color-rule-soft: color-mix(in srgb, var(--graphite) 16%, transparent);
   --color-rule-dark: color-mix(in srgb, var(--dark-fg) 22%, transparent);
-  --color-focus: var(--accent-text);
-  --color-error: #9B2C2C;
-  --color-success: #2F6B3F;
+  --color-focus: var(--blue);
+  --color-error: #9E2B25;
+  --color-success: #3D6B4B;
 
-  /* Шрифты: только прямые начертания, без курсива */
-  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* Шрифты: Inter Tight для всего, Source Serif 4 Italic только для акцентной фразы */
+  --font-display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; /* aisen-studio: UI-метки и навигация, исключение для UI/UX */
+  --font-accent: "Source Serif 4", Georgia, "Times New Roman", serif; /* только italic */
 
   /* Типографическая шкала (mobile → desktop) */
   --fs-hero: clamp(3rem, 1.2rem + 7.4vw, 7rem);       /* 48 → 112 px */
@@ -60,7 +61,7 @@
   --lh-tight: 1.0;
   --lh-heading: 1.1;
   --lh-body: 1.6;
-  --tracking-label: 0.12em;  /* только для моноширинных меток */
+  --tracking-label: 0.1em;   /* моноширинные UI-метки */
 
   /* Отступы (шаг 4 px) */
   --space-1: 0.25rem;
@@ -80,10 +81,10 @@
   --header-h: 5.25rem;                                 /* 84 px */
 
   /* Формы */
-  --radius-sm: 0.5rem;
-  --radius-md: 1.25rem;
-  --radius-lg: 1.5rem;
-  --radius-pill: 999px;
+  --radius-sm: 4px;          /* кнопки, поля, изображения */
+  --radius-md: 8px;          /* карточки */
+  --radius-lg: 8px;          /* больше 8 px в системе нет */
+  --radius-pill: 4px;        /* пилюли выведены из системы: метки и фильтры тоже 4 px */
 
   /* Движение */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -92,27 +93,23 @@
   --dur-slow: 800ms;
 }
 
-/* Акцентные цвета */
-:root[data-accent="yellow"]     { --a-fill: #FFE066; --a-deep: #8A6A00; --a-neon: #FFE600; }
-:root[data-accent="lavender"] { --a-fill: #C9B8FF; --a-deep: #5B3FD6; --a-neon: #B79CFF; }
-:root[data-accent="blue"]     { --a-fill: #A9D4FF; --a-deep: #1F5FBF; --a-neon: #5CB8FF; }
-:root[data-accent="pink"]     { --a-fill: #FFB8D2; --a-deep: #B4235F; --a-neon: #FF6FA8; }
 
 /* Тёмная тема */
 :root[data-theme="dark"] {
-  --milk: #0C0D0E;
-  --paper: #17191B;
-  --graphite: #F1F3F0;
-  --text-soft: #C4CAC6;
-  --line: #7E8682;
+  --milk: #202020;
+  --paper: #2B2B2B;
+  --graphite: #F5F0E9;
+  --text-soft: #BDB7AE;
+  --line: #6A6A6A;
+  --blue: #AAB7D0;
   --accent-text: var(--a-neon);
-  --accent-fill: var(--a-neon);
-  --on-accent: #0C0D0E;
-  --dark-bg: #17191B;
-  --dark-fg: #F1F3F0;
-  --terracotta-light: var(--a-neon);
-  --color-error: #FF8A8A;
-  --color-success: #7FD79A;
+  --accent-fill: #773D48;
+  --on-accent: #F5F0E9;
+  --dark-bg: #2B2B2B;
+  --dark-fg: #F5F0E9;
+  --terracotta-light: #D9A3AD;
+  --color-error: #F0A493;
+  --color-success: #9FCFAA;
   color-scheme: dark;
 }
 

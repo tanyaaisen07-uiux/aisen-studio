@@ -717,3 +717,191 @@ body, .site-header, .section--dark, .contact-band, .site-footer { transition: ba
   .hero__intro-more { display: none; }
   .cap { padding: 1rem 0; }
 }
+
+/* ==========================================================================
+   Identity v1.0 (брендбук Aisen Studio v3, 12.12.2026)
+   Bold Editorial × Swiss Modern: Inter Tight 800-900 в заголовках,
+   Source Serif 4 Italic в акцентной фразе, Burgundy один акцент, 4/8 px, без теней.
+   ========================================================================== */
+
+/* Логотип: финальный SVG (монограмма AS + вордмарк), цвет от текста */
+.logo { top: calc((var(--header-h) - 1.75rem) / 2); gap: 0; }
+.logo__svg { display: block; height: 1.75rem; width: auto; }
+.site-header__logo-slot { width: 11.25rem; height: 1.75rem; }
+.site-header { border-bottom: 1.5px solid transparent; }
+.site-header.is-scrolled { border-bottom-color: var(--color-ink); }
+
+/* Метки и навигация: Inter Tight заглавными */
+.site-nav__link, .lang-switch, .menu-toggle, .site-footer { font-weight: 500; letter-spacing: 0.08em; }
+.site-nav__link[aria-current="page"]::before { content: none; }
+@media (max-width: 860px) { .site-nav__link { font-weight: 800; letter-spacing: 0.005em; } }
+.drop { display: none; }
+
+/* Крупные заголовки: Inter Tight, без зажатого трекинга */
+.hero__title { font-weight: 900; line-height: 0.95; letter-spacing: 0.005em; }
+.page-head__title, .case__title, .contact-band__title, .case-next__title, .notfound__code { font-weight: 900; letter-spacing: 0.005em; }
+.elist__title, .gallery__title, .expertise__title, .card__title, .work-card__title, .services__title, .cap__label { font-weight: 800; letter-spacing: 0.005em; }
+.elist__title { letter-spacing: 0.005em; }
+.step__title, .decision__title { font-weight: 700; }
+.clock__time { font-weight: 800; }
+
+/* Заголовки разделов: редакционная фраза Source Serif 4 Italic */
+.section__title { font-family: var(--font-accent); font-style: italic; font-weight: 400; letter-spacing: 0; }
+
+/* Лиды и тезисы: Inter Tight 500 (раньше набирались серифом) */
+.expertise__lead, .studio__statement, .page-head__lead, .case__lead, .case__statement, .contact-page__list a {
+  font-family: var(--font-body); font-weight: 500; letter-spacing: 0;
+}
+.pill-word { font-family: var(--font-body); font-weight: 600; }
+
+/* Формы: кнопки и поля 4 px, карточки 8 px, без теней */
+.btn { border-radius: var(--radius-sm); }
+.btn__icon { border-radius: 2px; }
+.btn--outline { border-width: 1.5px; }
+.ba-wrap--browser { box-shadow: none; }
+.section--dark { border-radius: var(--radius-md); }
+.contact-band { border-radius: var(--radius-md) var(--radius-md) 0 0; }
+.case-next__visual img { border-radius: var(--radius-sm); }
+.flash { background: #202020; }
+.mini-app { border-radius: var(--radius-md); }
+.mini-table, .mini-empty { border-radius: var(--radius-sm); }
+
+/* Поля формы: рамка 1.5 px, фокус Dusty Blue */
+.field__input { border: 1.5px solid var(--line); }
+.field__input:focus { border-color: var(--color-focus); box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-focus); }
+:focus-visible { outline-color: var(--color-focus); }
+
+/* ==========================================================================
+   Website refinement v1.1: живость прежнего сайта в Identity v1.0
+   ========================================================================== */
+
+/* Театральное появление логотипа (главная): монограмма проявляется, AISEN выезжает по буквам,
+   STUDIO прописывается слева направо синхронно с заливкой акцентной строки заголовка */
+.logo__svg path { transform-box: fill-box; }
+.js .page-home .logo__ch { transform: translateY(115%); animation: letter-up 1.2s cubic-bezier(0.87, 0, 0.13, 1) forwards; animation-delay: calc(150ms + var(--i) * 90ms); }
+/* STUDIO: буквы раскрываются по очереди слева направо, как движение пера */
+.js .page-home .logo__studio path { clip-path: inset(-10% 100% -10% 0); animation: studio-on 0.55s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+.js .page-home .logo__studio path:nth-child(1) { animation-delay: 1050ms; }
+.js .page-home .logo__studio path:nth-child(2) { animation-delay: 1160ms; }
+.js .page-home .logo__studio path:nth-child(3) { animation-delay: 1270ms; }
+.js .page-home .logo__studio path:nth-child(4) { animation-delay: 1380ms; }
+.js .page-home .logo__studio path:nth-child(5) { animation-delay: 1490ms; }
+.js .page-home .logo__studio path:nth-child(6) { animation-delay: 1600ms; }
+/* Монограмма AS проявляется последней */
+.js .page-home .logo__m { opacity: 0; animation: mono-in 0.9s var(--ease-out) 1.75s forwards; }
+@keyframes mono-in { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
+@keyframes studio-on { to { clip-path: inset(-10% -2% -10% 0); } }
+.logo__m { transform-box: fill-box; transform-origin: 50% 50%; }
+@media (prefers-reduced-motion: reduce) {
+  .js .page-home .logo__ch, .js .page-home .logo__m, .js .page-home .logo__studio path { transform: none; opacity: 1; clip-path: none; animation: none; }
+}
+
+/* Список проектов: крупные названия Inter Tight 700, номер и «View project» в Burgundy */
+.elist__title { font-weight: 700; letter-spacing: 0.005em; }
+.section__count { font-family: var(--font-body); font-style: normal; }
+
+/* Dusty Blue: интерактив (наведение на ссылки, метки, фильтры, инструменты) */
+a:hover, .link-plain:hover, .lang-switch a:hover, .site-nav__link:hover { color: var(--blue); }
+.site-nav__link[aria-current="page"] { color: var(--color-accent); }
+.theme-toggle:hover { color: var(--blue); }
+.filter:hover { border-color: var(--blue); }
+.tool:hover { background: var(--blue); border-color: var(--blue); color: #F5F0E9; }
+:root[data-theme="dark"] .tool:hover { color: #202020; }
+.chip:hover { border-color: var(--blue); }
+.work-card__link:hover .work-card__title, .card__link:hover .card__title { color: var(--blue); }
+
+/* Тёмные блоки: акцент только светлыми оттенками (Burgundy на Graphite не читается) */
+.contact-band a:hover { color: var(--terracotta-light); }
+.page-home .site-footer .lang-switch .is-active { color: var(--terracotta-light); }
+.section--dark a:hover { color: #AAB7D0; }
+.elist__item.is-active .elist__num, .elist__view, .elist__go, .elist__item.is-open .elist__num { color: var(--blue); }
+
+/* Крупные карточки на главной: плавный вход, увеличение кадра, Dusty Blue в наведении */
+.js .work-card.reveal { transition-delay: calc(var(--d, 0) * 120ms); }
+.work-card__media { position: relative; }
+.work-card__media::after { content: ""; position: absolute; inset: auto 0 0 0; height: 3px; background: var(--blue); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.6s var(--ease-out); }
+
+/* Курсор, интро и маска слогана: как на aisen-graphic */
+/* Курсор: системный остаётся, рядом тонкое кольцо Dusty Blue без смешивания цветов */
+@media (pointer: fine) {
+  .has-cursor, .has-cursor * { cursor: auto !important; }
+  .has-cursor a, .has-cursor button, .has-cursor [role=button], .has-cursor .ba { cursor: pointer !important; }
+  .has-cursor .cursor-dot { background: transparent; mix-blend-mode: normal; border: 1.5px solid var(--blue); }
+}
+
+
+
+/* Интро: плотный тайминг без пустых пауз. AISEN → STUDIO → AS → слоган, всё за ~2 с */
+.js .page-home .logo__ch { animation: letter-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; animation-delay: calc(60ms + var(--i) * 70ms); }
+.js .page-home .logo__studio path:nth-child(1) { animation-delay: 520ms; }
+.js .page-home .logo__studio path:nth-child(2) { animation-delay: 600ms; }
+.js .page-home .logo__studio path:nth-child(3) { animation-delay: 680ms; }
+.js .page-home .logo__studio path:nth-child(4) { animation-delay: 760ms; }
+.js .page-home .logo__studio path:nth-child(5) { animation-delay: 840ms; }
+.js .page-home .logo__studio path:nth-child(6) { animation-delay: 920ms; }
+.js .page-home .logo__m { animation-delay: 1.05s; }
+.js .page-home .hero__line-inner { animation-delay: calc(1250ms + var(--i) * 130ms); }
+.js .page-home .hero__line-inner.accent { animation-delay: calc(1250ms + var(--i) * 130ms), 1.6s; }
+.js .page-home .hero__bottom, .js .page-home .hero__label { animation-delay: 1.8s; }
+
+
+/* Слоган не выглядывает из-под маски до своего появления */
+.js .page-home .hero__line-inner { transform: translateY(135%); }
+
+
+/* ==========================================================================
+   aisen-studio · UI/UX-слой поверх Identity v1.0
+   Общее с aisen-graphic: палитра, Inter Tight, Serif Italic, логотип и интро, 4/8 px.
+   Своё: IBM Plex Mono в UI-метках и навигации (осознанное исключение), Dusty Blue активнее
+   в интерактиве (ссылки, навигация, вкладки, индикаторы, фокус), Burgundy для важного.
+   ========================================================================== */
+
+/* Метки и навигация: IBM Plex Mono 400, навигация в скобках [ WORK ] */
+.mono, .site-nav__link, .lang-switch, .menu-toggle, .site-footer { font-weight: 400; }
+.site-nav__link, .lang-switch, .menu-toggle { letter-spacing: 0.08em; }
+@media (max-width: 860px) { .site-nav__link { font-family: var(--font-display); font-weight: 800; letter-spacing: 0.005em; } }
+/* Активный пункт меню: маленький квадрат Burgundy (капля выведена из системы) */
+.site-nav__link[aria-current="page"] { color: var(--color-accent); }
+.site-nav__link[aria-current="page"]::before { content: ""; display: inline-block; width: 0.5em; height: 0.5em; margin-right: 0.6em; border-radius: 0; background: var(--color-accent); vertical-align: 0.06em; }
+
+/* Первый экран: «Design with purpose» Inter Tight, «Build with clarity» Source Serif 4 Italic в Burgundy */
+.hero__title { font-weight: 700; line-height: 1; letter-spacing: 0.005em; }
+.hero__line-inner.accent { font-family: var(--font-accent); font-style: italic; font-weight: 400; letter-spacing: 0; padding-right: 0.08em; }
+:root:not(.js) .hero__line-inner.accent, .page-home .hero__line-inner.accent { color: var(--color-accent); }
+
+/* Заголовки разделов: Inter Tight 700, счётчик моноширинным (интерфейсная интонация) */
+.section__title { font-family: var(--font-display); font-style: normal; font-weight: 700; letter-spacing: 0.005em; }
+
+/* Dusty Blue: цифровая функциональность (ссылки, навигация, фильтры, инструменты, индикаторы) */
+a:hover, .link-plain:hover, .lang-switch a:hover, .site-nav__link:hover, .theme-toggle:hover { color: var(--blue); }
+.pill-word { transition: color var(--dur-fast), border-color var(--dur-fast); }
+.pill-word:hover { border-color: var(--blue); color: var(--blue); }
+.filter:hover, .chip:hover { border-color: var(--blue); color: var(--blue); }
+.tool:hover { background: transparent; border-color: var(--blue); color: var(--blue); }
+:root[data-theme="dark"] .tool:hover { color: var(--blue); }
+
+/* Список проектов: название Burgundy (важное), номер и «View project» Dusty Blue (UI-индикатор) */
+.elist__row:hover, .elist__item.is-active .elist__title { color: var(--color-accent); }
+.elist__item.is-active .elist__num, .elist__view, .elist__go, .elist__item.is-open .elist__num { color: var(--blue); }
+.card__link:hover .card__title, .work-card__link:hover .work-card__title { color: var(--color-accent); }
+
+/* Тёмные блоки: светлые оттенки акцентов */
+.section--dark, .contact-band { --blue: #AAB7D0; }
+.section--dark a:hover, .contact-band a:hover { color: var(--blue); }
+
+/* Вкладки Expertise: активная вкладка с линией-индикатором Dusty Blue */
+.expertise__tab { position: relative; }
+.expertise__tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--blue); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.5s var(--ease-out); }
+.expertise__tab[aria-selected="true"]::after { transform: none; }
+.expertise__tab[aria-selected="true"] .expertise__num { color: var(--blue); }
+.expertise__items li::before { color: var(--blue); }
+@media (prefers-reduced-motion: reduce) { .expertise__tab::after { transition: none; } }
+
+/* Selected work (plist): название Burgundy, линия строки и год Dusty Blue, превью без тени (наклон остаётся) */
+.plist__title { transition: transform var(--dur-base) var(--ease-out), color var(--dur-fast); }
+.plist__row:hover .plist__title, .plist__row:focus-visible .plist__title { color: var(--color-accent); }
+.plist__row:hover, .plist__row:focus-visible { border-bottom-color: var(--blue); }
+.plist__row:hover .plist__year, .plist__row:focus-visible .plist__year { color: var(--blue); }
+.plist__thumb { border-radius: var(--radius-sm); box-shadow: none; }
+.card__extra { display: inline-block; margin-top: var(--space-3); font-size: 0.78rem; color: var(--color-ink-soft); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.card__extra:hover { color: var(--blue); }
