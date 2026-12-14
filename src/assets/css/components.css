@@ -917,3 +917,10 @@ main a:hover, .site-footer a:hover, .link-plain:hover { color: var(--blue); }
 .plist__thumb { border-radius: var(--radius-sm); box-shadow: none; }
 .card__extra { display: inline-block; margin-top: var(--space-3); font-size: 0.78rem; color: var(--color-ink-soft); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .card__extra:hover { color: var(--blue); }
+
+/* Без индекса (01): метка «Листайте» остаётся внизу левой колонки */
+.hero__aside { justify-content: flex-end; }
+
+/* Без нумерации 01, 02, 03: колонка под номер в инструментах убрана */
+.tools__row { grid-template-columns: 16rem minmax(0, 1fr); }
+@media (max-width: 860px) { .tools__row { grid-template-columns: 1fr; } }

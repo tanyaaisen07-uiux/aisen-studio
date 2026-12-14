@@ -62,7 +62,7 @@
     },
     "case": {
       "en": {
-        "label": "Case 01 · UI/UX · Product",
+        "label": "Case · UI/UX · Product",
         "lead": "An LMS for cohort-based online schools. Students, instructors, teaching assistants and admins work in one product, and each of them opens to their own next step.",
         "platform": "Web app",
         "decisions": [
@@ -84,7 +84,7 @@
         "baLead": "Drag the slider: the same page as a prototype and in the live demo built in code."
       },
       "es": {
-        "label": "Caso 01 · UI/UX · Producto",
+        "label": "Caso · UI/UX · Producto",
         "lead": "Un LMS para escuelas online por cohortes. Estudiantes, docentes, asistentes y administradores trabajan en un mismo producto, y cada uno empieza por su siguiente paso.",
         "platform": "Aplicación web",
         "decisions": [
@@ -106,7 +106,7 @@
         "baLead": "Mueve el control: la misma página como prototipo y en la demo real hecha en código."
       },
       "ru": {
-        "label": "Кейс 01 · UI/UX · Продукт",
+        "label": "Кейс · UI/UX · Продукт",
         "lead": "LMS для онлайн-школ с потоками. Студенты, преподаватели, ассистенты и администраторы работают в одном продукте, и каждый сразу видит свой следующий шаг.",
         "platform": "Веб-приложение",
         "decisions": [
