@@ -61,7 +61,7 @@
   --lh-tight: 1.0;
   --lh-heading: 1.1;
   --lh-body: 1.6;
-  --tracking-label: 0.1em;   /* моноширинные UI-метки */
+  --tracking-label: 0.12em;  /* моноширинные UI-метки (как в первом экране v1.2) */
 
   /* Отступы (шаг 4 px) */
   --space-1: 0.25rem;
