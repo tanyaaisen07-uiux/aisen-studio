@@ -2,43 +2,6 @@
    Компоненты Aisen Studio
    ========================================================================== */
 
-/* ---------- Логотип: закреплён в левом верхнем углу ----------
-   На главной JS увеличивает его на первом экране и уменьшает при прокрутке. */
-.logo {
-  position: fixed;
-  left: var(--gutter);
-  top: calc((var(--header-h) - 1.9rem) / 2);
-  z-index: 60;
-  display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  color: var(--color-ink);
-  text-decoration: none;
-  white-space: nowrap;
-  transform-origin: 0 0;
-}
-body.menu-open .logo { transform: none !important; }
-/* Буквы логотипа: каждая выезжает снизу из-под кромки, как на сцену (только на главной) */
-.logo__ch { display: inline-block; overflow: hidden; vertical-align: bottom; padding-top: 0.06em; }
-.logo__ch > span { display: inline-block; }
-.js .page-home .logo__ch > span {
-  transform: translateY(110%);
-  animation: letter-up 1.3s cubic-bezier(0.87, 0, 0.13, 1) forwards;
-  animation-delay: calc(150ms + var(--i) * 90ms);
-}
-@keyframes letter-up { to { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .js .page-home .logo__ch > span { transform: none; animation: none; } }
-.logo:hover { color: var(--color-ink); }
-.logo__mark { font-family: "Cormorant", var(--font-display); font-weight: 600; font-size: 1.75rem; letter-spacing: -0.01em; line-height: 1.1; text-transform: uppercase; }
-.logo__sub { font-family: "Great Vibes", cursive; font-size: 1.6rem; line-height: 1; color: var(--color-accent); margin-left: -0.05em; }
-.logo__script { display: inline-block; padding: 0.1em 0.15em 0.15em 0.05em; }
-.logo { gap: 0.35rem; }
-/* «Studio» пишется слева направо, синхронно с заливкой строки «Build with clarity» */
-.js .page-home .logo__script { clip-path: inset(-30% 100% -40% -10%); animation: write-on 1.3s cubic-bezier(0.65, 0, 0.35, 1) 1.75s forwards; }
-@keyframes write-on { to { clip-path: inset(-30% -10% -40% -10%); } }
-@media (prefers-reduced-motion: reduce) { .js .page-home .logo__script { clip-path: none; animation: none; } }
-@media (min-width: 1440px) { .logo { left: calc((100vw - var(--container)) / 2 + var(--gutter)); } }
-
 /* ---------- Шапка ---------- */
 .site-header {
   position: sticky;
@@ -50,7 +13,14 @@ body.menu-open .logo { transform: none !important; }
 }
 .site-header.is-scrolled { border-bottom-color: var(--color-rule-soft); }
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); height: var(--header-h); }
-.site-header__logo-slot { display: block; width: 10.5rem; height: 1.9rem; }
+/* Логотип Identity v1.0 в шапке: AS + вордмарк. На главной вордмарк проявляется, когда крупный логотип первого экрана встаёт сюда */
+.site-logo { position: relative; z-index: 2; display: block; line-height: 0; color: var(--id-ink); text-decoration: none; }
+.site-logo .lockup { display: block; height: 1.75rem; width: auto; overflow: visible; }
+.lockup__mono { transform-box: fill-box; transform-origin: 50% 50%; }
+.lockup__word { transition: opacity var(--dur-base) var(--ease-out); }
+.site-logo--home .lockup__word { opacity: 0; }
+.site-header.is-compact .site-logo--home .lockup__word { opacity: 1; }
+@media (max-width: 860px) { .lockup__word { display: none; } .site-logo .lockup { height: 1.625rem; } }
 
 .site-nav { display: flex; align-items: center; gap: var(--space-6); }
 .site-nav__list { display: flex; gap: var(--space-6); }
@@ -63,13 +33,15 @@ body.menu-open .logo { transform: none !important; }
   color: var(--color-ink);
   transition: color var(--dur-fast);
 }
-.site-nav__link:hover, .site-nav__link[aria-current="page"] { color: var(--color-accent); }
+.site-nav__link:hover, .site-nav__link[aria-current="page"] { color: var(--id-accent); }
+.site-header :focus-visible { outline-color: var(--id-blue); }
 /* Маленькая капля у активного пункта меню */
-.site-nav__link[aria-current="page"]::before { content: ""; display: inline-block; width: 0.75em; height: 0.75em; margin-right: 0.6em; border-radius: var(--drop-radius); background: var(--accent-fill); vertical-align: 0.02em; }
+/* Активный пункт меню: Burgundy-текст и тонкое подчёркивание, без капли (Identity v1.0) */
+.site-nav__link[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 
 .lang-switch { display: flex; gap: var(--space-3); font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: 0.08em; }
 .lang-switch a { color: var(--color-ink-soft); text-decoration: none; }
-.lang-switch a:hover { color: var(--color-accent); }
+.lang-switch a:hover { color: var(--id-accent); }
 .lang-switch .is-active { color: var(--color-ink); border-bottom: 1px solid currentColor; }
 .lang-switch--inline { gap: var(--space-2); }
 
@@ -156,83 +128,135 @@ body.menu-open .logo { transform: none !important; }
 /* Капля: повтор формы из hero рядом с заголовками */
 .drop { display: inline-block; width: 0.4em; height: 0.4em; margin-left: 0.18em; border-radius: var(--drop-radius); background: var(--accent-fill); vertical-align: 0.05em; }
 
-/* ---------- Hero ---------- */
-.intro-space { height: 0; }
-.hero { position: relative; padding-top: var(--space-8); padding-bottom: var(--space-8); }
-.hero__label { color: var(--color-ink-soft); margin-bottom: var(--space-7); max-width: 40rem; }
-.hero { --shape-w: clamp(7rem, 20vw, 18.75rem); }
-.hero__title { font-size: var(--fs-hero); line-height: 1.12; }
-/* В испанском строки длиннее: чуть меньший кегль, чтобы слоган не уходил под каплю */
-/* Рядом с каплей заголовок чуть сдержаннее, чтобы между ними всегда был воздух */
-@media (min-width: 861px) { .hero__title { font-size: min(var(--fs-hero), 6.9vw, 6.25rem); } }
-:lang(es) .hero__title { font-size: calc(var(--fs-hero) * 0.82); }
-@media (min-width: 861px) { :lang(es) .hero__title { font-size: calc(min(var(--fs-hero), 6.9vw, 6.25rem) * 0.86); } }
-.hero__line { display: block; overflow: hidden; padding-bottom: 0.2em; margin-bottom: -0.06em; }
-.hero__line-inner { display: inline-block; }
-.js .hero__line-inner { transform: translateY(110%); animation: line-up 1s var(--ease-out) forwards; animation-delay: calc(1300ms + var(--i) * 150ms); }
-/* Акцентная строка выезжает тёмной, затем цвет заливает её слева направо одновременно с «Studio» в логотипе */
-.js .page-home .hero__line-inner.accent {
-  background: linear-gradient(90deg, var(--color-accent) 0 50%, var(--color-ink) 50% 100%) 100% 0 / 200% 100% no-repeat;
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  animation: line-up 1s var(--ease-out) calc(1300ms + var(--i) * 150ms) forwards, ink-fill 1.3s cubic-bezier(0.65, 0, 0.35, 1) 1.75s forwards;
+/* ---------- Hero · Website Art Direction v1.2 ----------
+   Identity v1.0: вордмарк из утверждённого SVG, Inter Tight + Source Serif 4 Italic,
+   Burgundy как акцент, Dusty Blue только в тонких деталях. Метки в IBM Plex Mono. */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+  padding-top: clamp(1.25rem, 5vh, 3.5rem);
+  padding-bottom: clamp(1.5rem, 4.5vh, 3rem);
+  font-family: var(--font-id);
+  color: var(--id-ink);
 }
-@keyframes ink-fill { to { background-position: 0 0; } }
-@keyframes line-up { to { transform: none; } }
+.hero :focus-visible { outline-color: var(--id-blue); }
 
-.hero__bottom { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-5); align-items: end; margin-top: var(--space-8); }
-.hero__main { grid-column: 1 / span 8; display: flex; flex-direction: column; gap: var(--space-5); }
-.hero__side { grid-column: 9 / span 4; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); }
-.hero__role { font-size: clamp(1.3rem, 1rem + 0.9vw, 1.75rem); font-weight: 500; line-height: 1.3; max-width: 34ch; }
-.hero__words { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-.hero__intro { font-family: var(--font-body); font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem); line-height: 1.55; color: var(--color-ink-soft); }
-.js .hero__bottom, .js .hero__label { opacity: 0; animation: fade-in 0.9s var(--ease-out) 2.3s forwards; }
-@keyframes fade-in { to { opacity: 1; } }
-
-.pill-word {
-  display: inline-flex; align-items: center; min-height: 44px;
-  padding: 0.6rem 1.4rem;
-  border: 1px solid var(--color-ink);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-display);
-  font-size: 1.5rem; line-height: 1;
-  text-decoration: none; color: var(--color-ink);
-  transition: background var(--dur-fast), color var(--dur-fast);
-}
-.pill-word:hover { background: var(--graphite); color: var(--milk); }
-
-.hero__top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--shape-w);
-  gap: clamp(2rem, 4vw, 4rem);
-  align-items: start;
-}
-.hero__shape { width: var(--shape-w); aspect-ratio: 1; margin-top: var(--space-6); }
-.hero__shape-inner {
-  display: block; width: 100%; height: 100%;
-  background: var(--accent-fill);
-  border-radius: var(--drop-radius);
-  overflow: hidden;
-  box-shadow: clamp(5px, 0.9vw, 12px) clamp(5px, 0.9vw, 12px) 0 var(--accent-fill);
-  transition: transform 1.2s var(--ease-out), border-radius 1.2s var(--ease-out);
-}
-.hero__shape-inner img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
-/* Деликатно: только при наведении, лёгкий поворот и чуть более мягкий угол */
+.hero__mark { position: relative; z-index: 60; width: min(74%, 62.5rem); color: var(--id-ink); transform-origin: 0 0; will-change: transform; }
+.wm { display: block; width: 100%; height: auto; overflow: hidden; }
+.wm path { transform-box: fill-box; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .hero__shape:hover .hero__shape-inner { transform: rotate(-6deg); }
+  .hero__mark:hover .wm__aisen path { animation: wm-wave 0.75s var(--ease-out) both; animation-delay: calc(var(--i) * 45ms); }
 }
-.js .hero__shape { opacity: 0; animation: fade-in 1.2s var(--ease-out) 2.4s forwards; }
+@keyframes wm-wave { 0%, 100% { transform: none; } 40% { transform: translateY(-9%); } }
 
-@media (max-width: 860px) {
-  .hero { --shape-w: 4.5rem; }
-  .hero__top { gap: var(--space-4); }
-  .hero__shape { margin-top: 0; }
-  .hero__bottom { grid-template-columns: 1fr; }
-  .hero__main, .hero__side { grid-column: 1 / -1; }
+.hero__meta { position: relative; display: flex; justify-content: space-between; gap: var(--space-5); margin-top: clamp(1.125rem, 3vh, 2rem); padding-top: 0.875rem; color: var(--id-ink-soft); font-size: 0.78rem; }
+.hero__rule { position: absolute; inset: 0 0 auto 0; height: 1px; background: var(--id-line); transform-origin: 0 50%; }
+.hero__rule::before { content: ""; position: absolute; left: 0; top: -0.5px; width: 4.5rem; height: 2px; background: var(--id-blue); }
+.hero__label, .hero__status { margin: 0; }
+.hero__status { display: inline-flex; align-items: center; gap: 0.625rem; }
+.hero__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--id-blue); animation: hero-pulse 2.6s ease-out infinite; }
+@keyframes hero-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--id-blue) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 9px transparent; } }
+.hero__for { display: block; margin-top: var(--space-2); color: var(--id-accent); }
+
+.hero__body { flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: var(--space-5); margin-top: clamp(2.25rem, 8vh, 5.5rem); }
+.hero__aside { grid-column: 1 / 4; grid-row: 1 / 3; display: flex; flex-direction: column; justify-content: space-between; color: var(--id-ink-soft); font-size: 0.78rem; }
+.hero__idx { color: var(--id-accent); }
+.hero__scroll { display: inline-flex; align-items: center; gap: 0.875rem; color: inherit; text-decoration: none; }
+.hero__scroll-bar { position: relative; width: 1px; height: 2.75rem; background: var(--id-line); overflow: hidden; }
+.hero__scroll-bar::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--id-blue); animation: hero-drip 2.2s var(--ease-out) infinite; }
+@keyframes hero-drip { to { top: 100%; } }
+
+.hero__title { grid-column: 4 / 13; margin: 0; font-family: var(--font-id); font-weight: 900; font-size: clamp(2.75rem, 6.1vw, 5.75rem); line-height: 0.98; letter-spacing: 0.005em; color: var(--id-ink); }
+:lang(es) .hero__title { font-size: clamp(2.5rem, 5.4vw, 5.25rem); }
+.hero__line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.hero__line-inner { display: inline-block; }
+.hero__line--serif .hero__line-inner { font-family: var(--font-id-serif); font-style: italic; font-weight: 400; font-size: 1.1em; line-height: 1; letter-spacing: -0.005em; color: var(--id-accent); }
+
+.hero__bottom { grid-column: 4 / 13; align-self: end; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: var(--space-5) var(--space-7); align-items: end; margin-top: clamp(2rem, 6vh, 4rem); }
+.hero__main, .hero__side { min-width: 0; }
+.hero__role { margin: 0 0 1.25rem; font-size: clamp(1.375rem, 1.2vw + 0.625rem, 1.875rem); font-weight: 600; line-height: 1.2; letter-spacing: 0.005em; }
+.hero__words { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+.hero .pill-word {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1.125rem;
+  border: 1.5px solid var(--id-ink); border-radius: 4px;
+  font-family: var(--font-id); font-size: 1.0625rem; font-weight: 600; line-height: 1;
+  color: var(--id-ink); text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
+.hero .pill-word svg { transition: transform var(--dur-fast) var(--ease-out); }
+.hero .pill-word:hover { background: var(--id-burgundy); border-color: var(--id-burgundy); color: var(--id-on-plate); }
+.hero .pill-word:hover svg { transform: translate(2px, -2px); }
+.hero__intro { margin: 0 0 1.375rem; max-width: 38ch; font-size: 1.0625rem; line-height: 1.55; color: var(--id-ink-soft); }
+.hero__btns { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hero-btn {
+  display: inline-flex; align-items: center; gap: 0.875rem; min-height: 52px; padding: 0 1.5rem;
+  border-radius: 4px; font-family: var(--font-id); font-size: 1rem; font-weight: 600; text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.hero-btn svg { flex: none; transition: transform var(--dur-fast) var(--ease-out); }
+/* Главная кнопка: Burgundy-плашка с Ivory-текстом, в обеих темах */
+.hero-btn--main { background: var(--id-burgundy); color: var(--id-on-plate); }
+.hero-btn--main:hover { background: var(--id-burgundy-hover); color: var(--id-on-plate); }
+.hero-btn--main:hover svg { transform: translateY(4px); }
+.hero-btn--line { border: 1.5px solid var(--id-ink); color: var(--id-ink); }
+.hero-btn--line:hover { border-color: var(--id-accent); color: var(--id-accent); }
+.hero-btn--line:hover svg { transform: translateX(4px); }
+/* Переворот букв: только в главной кнопке */
+.roll { display: inline-flex; overflow: hidden; height: 1.25em; line-height: 1.25; }
+.roll__ch { display: inline-flex; flex-direction: column; transition: transform 0.42s cubic-bezier(0.65, 0, 0.35, 1); transition-delay: calc(var(--j) * 22ms); }
+.roll__ch > span { display: block; height: 1.25em; white-space: pre; }
+.hero-btn--main:hover .roll__ch, .hero-btn--main:focus-visible .roll__ch { transform: translateY(-50%); }
+
+/* ---------- Интро первого экрана ----------
+   AISEN по буквам → STUDIO раскрывается → AS в шапке → слоган → линия → контент. Около 2,4 с.
+   Первый визит: полная версия. Повторный: быстрее (--k). Reduce Motion: только мягкое проявление.
+   Классы ставит скрипт в <head> (base.njk), снимает main.js. */
+:root { --k: 1; }
+.intro--short { --k: 0.5; }
+.intro .wm__aisen path { transform: translateY(118%); animation: wm-letter calc(0.75s * var(--k)) var(--ease-out) forwards; animation-delay: calc((60ms + var(--i) * 65ms) * var(--k)); }
+.intro .wm__studio path { clip-path: inset(-10% 100% -10% 0); animation: wm-studio calc(0.45s * var(--k)) cubic-bezier(0.65, 0, 0.35, 1) forwards; animation-delay: calc((450ms + var(--i) * 70ms) * var(--k)); }
+.intro .lockup__mono { opacity: 0; animation: wm-mono calc(0.9s * var(--k)) var(--ease-out) forwards; animation-delay: calc(1050ms * var(--k)); }
+.intro .hero__line-inner { transform: translateY(112%); animation: hero-rise calc(0.95s * var(--k)) var(--ease-out) forwards; animation-delay: calc((1250ms + var(--i) * 130ms) * var(--k)); }
+.intro .site-nav, .intro .menu-toggle { opacity: 0; animation: hero-fade-down calc(0.6s * var(--k)) var(--ease-out) forwards; animation-delay: calc(1300ms * var(--k)); }
+.intro .hero__rule { transform: scaleX(0); animation: hero-draw calc(0.9s * var(--k)) var(--ease-out) forwards; animation-delay: calc(1400ms * var(--k)); }
+.intro .hero__meta > p, .intro .hero__idx { opacity: 0; animation: hero-fade calc(0.7s * var(--k)) var(--ease-out) forwards; animation-delay: calc(1500ms * var(--k)); }
+.intro .hero__main, .intro .hero__side { opacity: 0; animation: hero-fade-up calc(0.8s * var(--k)) var(--ease-out) forwards; animation-delay: calc((1650ms + var(--i) * 110ms) * var(--k)); }
+.intro .hero__scroll { opacity: 0; animation: hero-fade calc(0.8s * var(--k)) var(--ease-out) forwards; animation-delay: calc(2000ms * var(--k)); }
+/* Reduce Motion: без движения, весь первый экран мягко проявляется */
+.intro--reduced .hero, .intro--reduced .site-header { animation: hero-fade 0.4s ease-out both; }
+@keyframes wm-letter { to { transform: none; } }
+@keyframes wm-studio { to { clip-path: inset(-10% -2% -10% 0); } }
+@keyframes wm-mono { from { opacity: 0; transform: translateY(30%) scale(0.86); } to { opacity: 1; transform: none; } }
+@keyframes hero-rise { to { transform: none; } }
+@keyframes hero-draw { to { transform: none; } }
+@keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hero-fade-down { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes hero-fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+/* Мобильное меню открыто: не прячем навигацию анимацией интро */
+.intro body.menu-open .site-nav { opacity: 1; animation: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .hero__line-inner, .js .hero__bottom, .js .hero__label, .js .hero__shape { transform: none; opacity: 1; animation: none; }
-  .js .page-home .hero__line-inner.accent { background: none; color: var(--color-accent); }
+  .hero__dot, .hero__scroll-bar::after { animation: none; }
+  .roll__ch { transition: none; }
+}
+
+@media (max-width: 860px) {
+  .hero { min-height: 0; padding-top: 1.75rem; padding-bottom: 2.5rem; }
+  .hero__mark { width: 100%; }
+  .hero__meta { flex-direction: column; gap: 0.375rem; margin-top: 1rem; font-size: 0.72rem; }
+  .hero__body { display: block; margin-top: 2.25rem; }
+  .hero__aside { display: none; }
+  .hero__title, :lang(es) .hero__title { font-size: clamp(2.375rem, 11.4vw, 3.5rem); line-height: 1; }
+  :lang(es) .hero__title { font-size: clamp(2.125rem, 10vw, 3.25rem); }
+  .hero__bottom { display: flex; flex-direction: column; align-items: stretch; gap: 1.375rem; margin-top: 2rem; }
+  .hero__role { font-size: 1.25rem; margin-bottom: 1rem; }
+  .hero .pill-word { font-size: 1rem; padding: 0 0.95rem; }
+  .hero__intro { font-size: 1rem; margin-bottom: 1.125rem; }
+  .hero__intro-more { display: none; }
+  .hero__btns .hero-btn { flex: 1 1 auto; justify-content: space-between; }
 }
 
 /* ---------- Плашка компетенций ---------- */
@@ -702,18 +726,7 @@ body, .site-header, .section--dark, .contact-band, .site-footer { transition: ba
 .page-home .site-footer { margin-inline: clamp(0.5rem, 1.2vw, 1.25rem); }
 .section__title--dark { color: var(--dark-fg); }
 
-/* ---------- Первый экран на телефоне: плотнее ----------
-   Заголовок в две строки, услуги в одну строку, под ролью только первое предложение. */
+/* ---------- Плашка компетенций на телефоне: плотнее ---------- */
 @media (max-width: 600px) {
-  .hero { padding-top: var(--space-5); padding-bottom: var(--space-6); }
-  .hero__label { margin-bottom: var(--space-5); }
-  .hero__title, :lang(es) .hero__title { font-size: clamp(1.9rem, 8.6vw, 2.6rem); line-height: 1.08; }
-  .hero__bottom { margin-top: var(--space-6); gap: var(--space-4); }
-  .hero__main, .hero__side { gap: var(--space-4); }
-  .hero__role { font-size: 1.15rem; }
-  .hero__words { gap: var(--space-2); flex-wrap: nowrap; }
-  .pill-word { min-height: 38px; padding: 0.3rem 0.95rem; font-size: 1.1rem; }
-  .hero__intro { font-size: 1rem; }
-  .hero__intro-more { display: none; }
   .cap { padding: 1rem 0; }
 }

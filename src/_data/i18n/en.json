@@ -41,12 +41,12 @@
   "home": {
     "title": "Aisen Studio · Brand, Web & Product Designer",
     "description": "Aisen Studio: brand identity, websites and digital products. Custom design, no templates.",
-    "label": "Independent studio by Tania Aisen",
+    "label": "Independent design practice by Tania Aisen",
     "titleLines": [
-      "Design with purpose.",
-      "Build with clarity."
+      "Design with purpose",
+      "Build with clarity"
     ],
-    "role": "Brand identity, websites and digital products for small businesses and online schools",
+    "role": "Web, UI/UX & Brand Designer",
     "words": [
       {
         "label": "Brand",
@@ -61,8 +61,8 @@
         "tab": "product"
       }
     ],
-    "intro": "From the first logo to a website that brings in bookings and orders. Custom design, no templates.",
-    "toWork": "Selected work",
+    "intro": "From the first idea to a clear digital experience.",
+    "toWork": "View work",
     "shapeLabel": "Change the shape",
     "caps": [
       "Brand identity",
@@ -73,7 +73,8 @@
     ],
     "capsLabel": "Capabilities",
     "workTitle": "Selected work",
-    "forPrefix": "Portfolio for "
+    "forPrefix": "Portfolio for ",
+    "scroll": "Scroll"
   },
   "expertise": {
     "label": "Expertise",
