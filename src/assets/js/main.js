@@ -42,8 +42,8 @@ function measureIntro() {
   const cs = getComputedStyle(hero);
   const avail = hero.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   const headerH = header ? header.offsetHeight : 84;
-  // Логотип на первом экране не во всю ширину, а примерно на 60%: предложение и кнопка видны сразу
-  intro.S = Math.max(1, (avail * 0.6) / w0);
+  // Логотип на первом экране почти во всю ширину (88%): главный герой экрана
+  intro.S = Math.max(1, (avail * 0.88) / w0);
   intro.startY = headerH + 16 - logo.offsetTop;
   intro.dist = Math.max(240, intro.startY + h0 * intro.S * 0.6);
   // место под крупный логотип внутри hero
@@ -367,7 +367,7 @@ $$("[data-ba]").forEach((ba) => {
   }));
   syncAccent();
   const meta = document.querySelector('meta[name="theme-color"]');
-  const syncTheme = () => { if (meta) meta.content = root.getAttribute("data-theme") === "dark" ? "#0C0D0E" : "#FFFFFF"; };
+  const syncTheme = () => { if (meta) meta.content = root.getAttribute("data-theme") === "dark" ? "#202020" : "#F5F0E9"; };
   const toggle = $("[data-theme-toggle]");
   if (toggle) toggle.addEventListener("click", () => {
     const dark = root.getAttribute("data-theme") === "dark";

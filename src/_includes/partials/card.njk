@@ -18,4 +18,7 @@
       <svg class="card__arrow" width="26" height="26" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
     </div>
   </a>
+  {%- if item.behance %}
+  <a class="card__extra mono mono--plain" href="{{ item.behance }}" target="_blank" rel="noopener" data-track="behance_open" data-track-label="{{ item.slug }}">{{ "Кейс на Behance" if lang == "ru" else ("Caso en Behance" if lang == "es" else "Case study on Behance") }} ↗</a>
+  {%- endif %}
 </article>

@@ -33,9 +33,9 @@ main { flex: 1; outline: none; }
 h1, h2, h3, h4 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 800;
   line-height: var(--lh-heading);
-  letter-spacing: 0;
+  letter-spacing: 0.005em; /* Identity v1.0: трекинг заголовков не меньше 0 */
   text-wrap: balance;
 }
 
@@ -65,15 +65,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding-inline: var(--gutter);
 }
 
-/* Моноширинные метки: единственное место с разрядкой */
+/* Метки: Inter Tight 500, заглавные с разрядкой */
 .mono {
   font-family: var(--font-mono);
+  font-weight: 500;
   font-size: var(--fs-label);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 .mono--plain { letter-spacing: 0; text-transform: none; }
-.serif { font-family: var(--font-display); }
+.serif { font-family: var(--font-accent); font-style: italic; font-weight: 400; }
 .soft { color: var(--color-ink-soft); }
 .accent { color: var(--color-accent); }
 
