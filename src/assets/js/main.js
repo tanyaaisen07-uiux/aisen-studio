@@ -26,54 +26,82 @@ document.addEventListener("click", (e) => {
 const header = $("[data-header]");
 const onHeaderScroll = () => header && header.classList.toggle("is-scrolled", window.scrollY > 8);
 
-/* ---------- Логотип-интро на главной ----------
-   На первом экране AISEN STUDIO стоит во всю ширину,
-   при прокрутке уменьшается и уходит в левый верхний угол, где и остаётся. */
-const logo = $("[data-logo]");
-const hero = $("[data-hero]");
-const introSpace = $("[data-intro-space]");
-const intro = { on: false, S: 1, startY: 0, dist: 320 };
+/* ---------- Первый экран: интро и логотип при прокрутке (Website Art Direction v1.2) ----------
+   Интро идёт на CSS-анимациях (классы intro / intro--short ставит скрипт в <head>).
+   Клик, клавиша или прокрутка пропускают интро. При прокрутке крупный вордмарк
+   уменьшается и встаёт в шапку рядом с AS, после этого в шапке остаётся полный логотип. */
+const html = document.documentElement;
+const heroMark = $("[data-hero-mark]");
+const lockWord = $(".site-logo--home .lockup__word");
+const mobileMQ = window.matchMedia("(max-width: 860px)");
 
-function measureIntro() {
-  if (!logo || !hero || !introSpace || reduceMotion) return;
-  logo.style.transform = "none";
-  const w0 = logo.offsetWidth;
-  const h0 = logo.offsetHeight;
-  const cs = getComputedStyle(hero);
-  const avail = hero.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-  const headerH = header ? header.offsetHeight : 84;
-  // Логотип на первом экране почти во всю ширину (88%): главный герой экрана
-  intro.S = Math.max(1, (avail * 0.88) / w0);
-  intro.startY = headerH + 16 - logo.offsetTop;
-  intro.dist = Math.max(240, intro.startY + h0 * intro.S * 0.6);
-  // место под крупный логотип внутри hero
-  const heroContentTop = hero.offsetTop + parseFloat(cs.paddingTop);
-  const need = headerH + 16 + h0 * intro.S + 32 - heroContentTop;
-  introSpace.style.height = `${Math.max(0, Math.round(need))}px`;
-  intro.on = true;
-  updateIntro();
+function finishIntro() {
+  if (!html.classList.contains("intro")) return;
+  html.classList.remove("intro", "intro--short");
+  try { localStorage.setItem("aisen-intro", "1"); } catch (e) { /* хранилище недоступно */ }
+  updateDock();
+}
+if (html.classList.contains("intro")) {
+  const k = html.classList.contains("intro--short") ? 0.5 : 1;
+  const timer = setTimeout(finishIntro, 2700 * k);
+  const skip = () => { clearTimeout(timer); finishIntro(); };
+  ["pointerdown", "keydown", "wheel", "touchmove"].forEach((ev) => window.addEventListener(ev, skip, { once: true, passive: true }));
+  if (window.scrollY > 0) skip();
+}
+if (html.classList.contains("intro--reduced")) setTimeout(() => html.classList.remove("intro--reduced"), 500);
+
+function updateDock() {
+  if (!heroMark || !lockWord || !header) return;
+  const y = window.scrollY;
+  if (html.classList.contains("intro") || mobileMQ.matches || reduceMotion) {
+    heroMark.style.transform = "";
+    heroMark.style.opacity = "";
+    header.classList.toggle("is-compact", !mobileMQ.matches && y > heroMark.offsetTop + heroMark.offsetHeight);
+    return;
+  }
+  heroMark.style.transform = "none";
+  const a = heroMark.getBoundingClientRect();
+  const b = lockWord.getBoundingClientRect();
+  const dist = Math.max(340, a.top + y - b.top);
+  const p = Math.min(1, Math.max(0, y / dist));
+  const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  const ex = 1 - Math.pow(1 - p, 3); // по горизонтали уходит раньше, чтобы не наезжать на AS
+  const s = 1 + (b.width / a.width - 1) * e;
+  heroMark.style.transform = `translate3d(${((b.left - a.left) * ex).toFixed(1)}px, ${((b.top - a.top) * e).toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
+  heroMark.style.opacity = p >= 0.98 ? "0" : "";
+  header.classList.toggle("is-compact", p >= 0.98);
+}
+if (heroMark) {
+  window.addEventListener("resize", updateDock);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateDock);
 }
 
-function updateIntro() {
-  if (!intro.on) return;
-  const p = Math.min(1, Math.max(0, window.scrollY / intro.dist));
-  const e = 1 - Math.pow(1 - p, 3);
-  const scale = intro.S + (1 - intro.S) * e;
-  logo.style.transform = `translate3d(0, ${(intro.startY * (1 - e)).toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-  logo.classList.toggle("is-compact", p >= 1);
-}
-
-if (document.body.classList.contains("page-home")) {
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureIntro);
-  else measureIntro();
-  window.addEventListener("resize", measureIntro);
-}
+/* ---------- Переворот букв в главной кнопке первого экрана ---------- */
+$$("[data-roll]").forEach((btn) => {
+  const tn = [...btn.childNodes].find((n) => n.nodeType === 3 && n.nodeValue.trim());
+  if (!tn) return;
+  const txt = tn.nodeValue.trim();
+  btn.setAttribute("aria-label", txt);
+  const wrap = document.createElement("span");
+  wrap.className = "roll";
+  wrap.setAttribute("aria-hidden", "true");
+  [...txt].forEach((ch, j) => {
+    const c = document.createElement("span");
+    c.className = "roll__ch";
+    c.style.setProperty("--j", j);
+    const a = document.createElement("span"), b = document.createElement("span");
+    a.textContent = b.textContent = ch;
+    c.append(a, b);
+    wrap.append(c);
+  });
+  btn.replaceChild(wrap, tn);
+});
 
 let ticking = false;
 window.addEventListener("scroll", () => {
   if (ticking) return;
   ticking = true;
-  requestAnimationFrame(() => { onHeaderScroll(); updateIntro(); ticking = false; });
+  requestAnimationFrame(() => { onHeaderScroll(); updateDock(); ticking = false; });
 }, { passive: true });
 onHeaderScroll();
 
@@ -367,7 +395,7 @@ $$("[data-ba]").forEach((ba) => {
   }));
   syncAccent();
   const meta = document.querySelector('meta[name="theme-color"]');
-  const syncTheme = () => { if (meta) meta.content = root.getAttribute("data-theme") === "dark" ? "#202020" : "#F5F0E9"; };
+  const syncTheme = () => { if (meta) meta.content = root.getAttribute("data-theme") === "dark" ? "#202020" : "#FAF9F6"; };
   const toggle = $("[data-theme-toggle]");
   if (toggle) toggle.addEventListener("click", () => {
     const dark = root.getAttribute("data-theme") === "dark";
@@ -505,6 +533,7 @@ $$("[data-flash]").forEach((el) => {
     return out;
   };
   $$(SEL).forEach((el) => {
+    if (el.closest(".site-header, .hero")) return; // шапка и первый экран: без перемешивания (Art Direction v1.2)
     const nodes = textNodes(el);
     if (!nodes.length) return;
     const originals = nodes.map((n) => n.nodeValue);
