@@ -47,7 +47,7 @@ eleventyComputed:
   {#- Product UI playground (выключена: в Cohorta её заменил слайдер «прототип → продукт»): настоящие переключатели роли, темы и состояния -#}
   <section class="container case__section" aria-labelledby="pg-label">
     <div class="case__grid">
-      <p class="mono accent case__side" id="pg-label">01 · {{ p.label }}</p>
+      <p class="mono accent case__side" id="pg-label">{{ p.label }}</p>
       <p class="case__statement">{{ p.lead }}</p>
     </div>
     <div class="playground" data-playground data-lang="{{ lang }}">
@@ -88,7 +88,7 @@ eleventyComputed:
   {%- set fl = item.flashlight -%}
   <section class="container case__section" aria-labelledby="fl-label">
     <div class="case__grid">
-      <p class="mono accent case__side" id="fl-label">01 · {{ c.flLabel }}</p>
+      <p class="mono accent case__side" id="fl-label">{{ c.flLabel }}</p>
       <p class="case__statement">{{ c.flLead }}</p>
     </div>
     <div class="flash" data-flash style="--ar: {{ fl.ratio }}">
@@ -109,7 +109,7 @@ eleventyComputed:
   {#- Короткое видео / гифка (например, Cohorta: как было и как стало) -#}
   <section class="container case__section" aria-labelledby="media-label">
     <div class="case__grid">
-      <p class="mono accent case__side" id="media-label">01 · {{ c.mediaLabel }}</p>
+      <p class="mono accent case__side" id="media-label">{{ c.mediaLabel }}</p>
       <p class="case__statement">{{ c.mediaLead }}</p>
     </div>
     <div class="media-list">
@@ -132,7 +132,7 @@ eleventyComputed:
   {%- set ba = t.case.beforeAfter -%}
   <section class="container case__section{% if not c.decisions %} case__section--last{% endif %}" aria-labelledby="ba-label">
     <div class="case__grid">
-      <p class="mono accent case__side" id="ba-label">01 · {{ c.baLabel or ba.label }}</p>
+      <p class="mono accent case__side" id="ba-label">{{ c.baLabel or ba.label }}</p>
       <p class="case__statement">{{ c.baLead or ba.lead }}</p>
     </div>
     <div class="ba-list">
@@ -154,7 +154,6 @@ eleventyComputed:
           </div>
         </div>
         <div class="ba-item__text">
-          <span class="mono mono--plain accent">0{{ loop.index }}</span>
           <h3 class="decision__title">{{ pair.title[lang] }}</h3>
           <p class="soft">{{ pair.text[lang] }}</p>
         </div>
@@ -167,13 +166,12 @@ eleventyComputed:
   {%- if c.decisions %}
   <section class="container case__section" aria-labelledby="dec-label">
     <div class="case__grid">
-      <p class="mono accent case__side" id="dec-label">02 · {{ t.case.decisionsLabel }}</p>
+      <p class="mono accent case__side" id="dec-label">{{ t.case.decisionsLabel }}</p>
       <p class="case__statement">{{ t.case.decisionsLead }}</p>
     </div>
     <div class="decisions">
       {%- for d in c.decisions %}
       <article class="decision reveal">
-        <span class="mono mono--plain accent">0{{ loop.index }}</span>
         <h3 class="decision__title">{{ d.title }}</h3>
         <p class="soft">{{ d.text }}</p>
       </article>

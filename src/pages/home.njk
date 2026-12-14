@@ -34,7 +34,6 @@ eleventyComputed:
 
   <div class="hero__body">
     <div class="hero__aside mono" aria-hidden="true">
-      <span class="hero__idx">(01)</span>
       <a class="hero__scroll" href="#work" tabindex="-1"><span class="hero__scroll-bar"></span>{{ t.home.scroll }}</a>
     </div>
 
@@ -71,7 +70,7 @@ eleventyComputed:
 <section class="container" aria-label="{{ t.home.capsLabel }}">
   <ul class="caps" style="--n: {{ entry.caps.length }}">
     {%- for i in entry.caps %}
-    <li class="cap"><span class="cap__num mono">0{{ loop.index }}</span><span class="cap__label">{{ t.home.caps[i] }}</span></li>
+    <li class="cap"><span class="cap__label">{{ t.home.caps[i] }}</span></li>
     {%- endfor %}
   </ul>
 </section>
@@ -79,7 +78,7 @@ eleventyComputed:
 {#- 3. Selected work: список + крупное превью (desktop), карточки (mobile) -#}
 <section class="section container" id="work" aria-labelledby="work-title">
   <header class="section__head">
-    <h2 class="section__title" id="work-title">{{ t.home.workTitle }} <span class="section__count mono mono--plain">(0{{ cases.length }})</span></h2>
+    <h2 class="section__title" id="work-title">{{ t.home.workTitle }}</h2>
     <a class="mono link-plain" href="{{ home }}work/">{{ t.links.allWork }}</a>
   </header>
 
@@ -108,7 +107,6 @@ eleventyComputed:
         {%- for key in entry.tabs %}{% for tab in t.expertise.tabs %}{% if tab.key == key %}
         <button class="expertise__tab" type="button" role="tab" id="tab-{{ tab.key }}" aria-controls="panel-{{ tab.key }}"
                 aria-selected="{{ 'true' if key == entry.tabs[0] else 'false' }}" tabindex="{{ '0' if key == entry.tabs[0] else '-1' }}" data-tab="{{ tab.key }}">
-          <span class="expertise__num mono mono--plain">0{{ entry.tabs.indexOf(key) + 1 }}</span>
           <span class="expertise__title">{{ tab.title }}</span>
         </button>
         {%- endif %}{% endfor %}{% endfor %}
@@ -158,7 +156,6 @@ eleventyComputed:
   <ol class="steps">
     {%- for step in t.studio.steps %}
     <li class="step reveal">
-      <span class="mono mono--plain accent">0{{ loop.index }}</span>
       <h3 class="step__title">{{ step.title }}</h3>
       <p class="soft">{{ step.text }}</p>
     </li>
@@ -170,7 +167,6 @@ eleventyComputed:
     <p class="mono soft tools__label">{{ t.tools.label }}</p>
     {%- for row in t.tools.rows %}
     <div class="tools__row reveal">
-      <span class="mono mono--plain accent">0{{ loop.index }}</span>
       <span class="tools__title">{{ row.title }}</span>
       <span class="tools__chips">{% for it in row.items %}<span class="tool">{{ it }}</span>{% endfor %}</span>
     </div>

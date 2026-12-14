@@ -14,7 +14,7 @@ eleventyComputed:
   <p class="mono soft">{{ t.work.eyebrow }}</p>
   <div class="page-head__row">
     <h1 class="page-head__title">{{ t.work.heading }}
-      <span class="page-head__count mono mono--plain">(<span data-count>0{{ cases.length }}</span>)</span></h1>
+     </h1>
     <p class="page-head__intro mono mono--plain soft">{{ t.work.intro }}</p>
   </div>
 
@@ -24,7 +24,7 @@ eleventyComputed:
     {%- set n = 0 %}{% for c in cases %}{% if key == "all" or key in c.categories %}{% set n = n + 1 %}{% endif %}{% endfor %}
     {%- if n > 0 %}
     <button class="filter" type="button" data-filter="{{ key }}" aria-pressed="{{ 'true' if key == 'all' else 'false' }}">
-      {{ t.categories[key] }} <span class="filter__n mono mono--plain" data-filter-count="{{ key }}"></span>
+      {{ t.categories[key] }}
     </button>
     {%- endif %}
     {%- endfor %}
