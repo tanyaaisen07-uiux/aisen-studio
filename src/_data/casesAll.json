@@ -379,7 +379,7 @@
     "type": "client",
     "nameChanged": true,
     "hasCase": true,
-    "live": "https://lumia-web.netlify.app/",
+    "live": "https://taniaai.webflow.io/",
     "liveKind": "site",
     "cover": "/assets/img/covers/lumia.webp",
     "coverPos": "center",
@@ -400,7 +400,7 @@
       "ru": {
         "label": "Кейс · Веб · E-commerce",
         "platform": "Сайт на Webflow",
-        "lead": "Интернет-магазин цветов в Испании: сайт на двух языках, айдентика и упаковка. Главную страницу выбрали по тесту, а не на вкус: 7 из 8 пользователей предпочли вариант с блоком бестселлеров.",
+        "lead": "Интернет-магазин цветов в Испании: сайт, айдентика и упаковка. Главную страницу выбрали по тесту, а не на вкус: 7 из 8 пользователей предпочли вариант с блоком бестселлеров.",
         "decisions": [
           {
             "title": "Проблема",
@@ -408,19 +408,19 @@
           },
           {
             "title": "Решение",
-            "text": "Две версии главной сравнили на восьми пользователях. В версии B бестселлеры стоят на первом экране."
+            "text": "Две версии главной сравнили на восьми пользователях. В версии B на главной есть блок бестселлеров."
           },
           {
             "title": "Результат",
             "text": "7 из 8 выбрали версию B: в ней нужный букет находят быстрее. Она внедрена, сайт и упаковка оформлены в одном стиле."
           }
         ],
-        "role": "Веб-дизайн, сборка в Webflow, A/B-тесты"
+        "role": "Веб-дизайн, сборка в Webflow, сравнение двух версий с пользователями"
       },
       "en": {
         "label": "Case · Web · E-commerce",
         "platform": "Webflow website",
-        "lead": "An online flower shop in Spain: a bilingual website, brand identity and packaging. The homepage was chosen by a test, not by taste: 7 of 8 users preferred the version with a bestsellers block.",
+        "lead": "An online flower shop in Spain: a website, brand identity and packaging. The homepage was chosen by a test, not by taste: 7 of 8 users preferred the version with a bestsellers block.",
         "decisions": [
           {
             "title": "Problem",
@@ -428,19 +428,19 @@
           },
           {
             "title": "Solution",
-            "text": "Two homepage versions were compared with eight users. Version B puts the bestsellers on the first screen."
+            "text": "Two homepage versions were compared with eight users. Version B has a bestsellers block on the homepage."
           },
           {
             "title": "Result",
             "text": "7 of 8 chose version B because the right bouquet is easier to find. It went live, with the website and packaging in one style."
           }
         ],
-        "role": "Web design, Webflow build, A/B tests"
+        "role": "Web design, Webflow build, user comparison of two versions"
       },
       "es": {
         "label": "Caso · Web · E-commerce",
         "platform": "Web en Webflow",
-        "lead": "Una tienda online de flores en España: web bilingüe, identidad de marca y packaging. La página de inicio se eligió con una prueba con usuarios, no por gusto: 7 de 8 usuarios prefirieron la versión con el bloque «Más vendidos».",
+        "lead": "Una tienda online de flores en España: web, identidad de marca y packaging. La página de inicio se eligió con una prueba con usuarios, no por gusto: 7 de 8 usuarios prefirieron la versión con el bloque «Más vendidos».",
         "decisions": [
           {
             "title": "Problema",
@@ -448,14 +448,14 @@
           },
           {
             "title": "Solución",
-            "text": "Se compararon dos versiones de la home con ocho usuarios. La versión B muestra los más vendidos en la primera pantalla."
+            "text": "Se compararon dos versiones de la home con ocho usuarios. La versión B incluye el bloque «Más vendidos» en la página de inicio."
           },
           {
             "title": "Resultado",
             "text": "7 de 8 eligieron la versión B porque el ramo se encuentra antes. Es la que se publicó, con la web y el packaging en un mismo estilo."
           }
         ],
-        "role": "Diseño web, desarrollo en Webflow, tests A/B"
+        "role": "Diseño web, desarrollo en Webflow, comparación de dos versiones con usuarios"
       }
     },
     "tagline": {
