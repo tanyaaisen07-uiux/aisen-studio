@@ -135,8 +135,6 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - var(--header-h));
-  min-height: calc(100svh - var(--header-h));
   padding-top: clamp(1.25rem, 5vh, 3.5rem);
   padding-bottom: clamp(1.5rem, 4.5vh, 3rem);
   font-family: var(--font-id);
