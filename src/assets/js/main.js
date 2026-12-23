@@ -505,7 +505,7 @@ $$("[data-flash]").forEach((el) => {
    Пробелы, скобки и знаки остаются на своих местах. Скринридеры читают исходный текст (aria-label). */
 (() => {
   if (reduceMotion || !finePointer) return;
-  const SEL = ".btn, .site-nav__link, .link-plain, .chip, .pill-word, .contact-band__links a, .lang-switch__item";
+  const SEL = ".btn, .hero-btn--line, .site-nav__link, .link-plain, .chip, .pill-word, .contact-band__links a, .lang-switch__item";
   const SHUFFLES = 3, STEP = 110;
   const isChar = (ch) => /[\p{L}\p{N}]/u.test(ch);
   const textNodes = (el) => {
@@ -533,16 +533,18 @@ $$("[data-flash]").forEach((el) => {
     return out;
   };
   $$(SEL).forEach((el) => {
-    if (el.closest(".site-header, .hero")) return; // шапка и первый экран: без перемешивания (Art Direction v1.2)
-    const nodes = textNodes(el);
-    if (!nodes.length) return;
-    const originals = nodes.map((n) => n.nodeValue);
+    if (!textNodes(el).length) return;
+    let nodes = [], originals = [];
     if (!el.hasAttribute("aria-label")) el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
     let timer = null, running = false;
-    const finish = () => { clearInterval(timer); running = false; nodes.forEach((n, i) => { n.nodeValue = originals[i]; }); };
+    const finish = () => { clearInterval(timer); running = false; nodes.forEach((n, i) => { n.nodeValue = originals[i]; }); el.style.width = ""; };
     el.addEventListener("mouseenter", () => {
       if (running) return; // не перезапускаем, пока идёт анимация: без дёрганья при быстром движении мыши
+      nodes = textNodes(el); // читаем заново: переводчик браузера мог подменить текст
+      if (!nodes.length) return;
+      originals = nodes.map((n) => n.nodeValue);
       running = true;
+      if (el.matches(".pill-word, .hero-btn")) el.style.width = `${el.getBoundingClientRect().width}px`; // кнопка не меняет ширину
       let f = 0;
       const tick = () => {
         if (f >= SHUFFLES) return finish();
