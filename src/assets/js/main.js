@@ -85,16 +85,49 @@ $$("[data-roll]").forEach((btn) => {
   const wrap = document.createElement("span");
   wrap.className = "roll";
   wrap.setAttribute("aria-hidden", "true");
-  [...txt].forEach((ch, j) => {
+  [...txt].forEach((ch, j, all) => {
     const c = document.createElement("span");
     c.className = "roll__ch";
-    c.style.setProperty("--j", j);
+    c.style.setProperty("--j", (j / Math.max(1, all.length - 1)).toFixed(3));
     const a = document.createElement("span"), b = document.createElement("span");
     a.textContent = b.textContent = ch;
     c.append(a, b);
     wrap.append(c);
   });
   btn.replaceChild(wrap, tn);
+});
+
+/* ---------- Плавный переход с первого экрана к работам ----------
+   Родная прокрутка браузера делает резкий рывок в начале. Здесь ровный разгон и торможение.
+   Колесо, касание или клавиша сразу отдают управление пользователю. */
+$$('.hero a[href="#work"]').forEach((link) => {
+  link.addEventListener("click", (e) => {
+    const target = $("#work");
+    if (!target || reduceMotion || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    history.pushState(null, "", "#work");
+    target.setAttribute("tabindex", "-1");
+    target.style.outline = "none";
+    target.focus({ preventScroll: true });
+    const from = window.scrollY;
+    const pad = parseFloat(getComputedStyle(html).scrollPaddingTop) || 0;
+    const max = html.scrollHeight - window.innerHeight;
+    const dist = Math.min(max, target.getBoundingClientRect().top + from - pad) - from;
+    const dur = Math.min(1100, Math.max(600, 500 + Math.abs(dist) * 0.5));
+    const ease = (p) => 0.5 - Math.cos(Math.PI * p) / 2;
+    const stops = ["wheel", "touchstart", "keydown", "pointerdown"];
+    let on = true, t0 = null;
+    const stop = () => { on = false; stops.forEach((ev) => window.removeEventListener(ev, stop)); };
+    stops.forEach((ev) => window.addEventListener(ev, stop, { passive: true }));
+    const step = (now) => {
+      if (!on) return;
+      if (t0 === null) t0 = now;
+      const p = Math.min(1, (now - t0) / dur);
+      window.scrollTo({ top: from + dist * ease(p), behavior: "instant" });
+      if (p < 1) requestAnimationFrame(step); else stop();
+    };
+    requestAnimationFrame(step);
+  });
 });
 
 let ticking = false;
