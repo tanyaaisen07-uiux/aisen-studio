@@ -14,6 +14,7 @@
     "liveKind": "prototype",
     "behance": "https://www.behance.net/gallery/259323059/Raum-Form-Vintage-Furniture-Marketplace",
     "cover": "/assets/img/covers/raum-form.webp",
+    "caseCoverRatio": "1600 / 803",
     "coverPos": "center top",
     "sites": [
       "main",

@@ -38,7 +38,7 @@ eleventyComputed:
   </header>
 
   <div class="container">
-    <div class="case__cover" style="view-transition-name: cover-{{ item.slug }}">
+    <div class="case__cover" style="view-transition-name: cover-{{ item.slug }}{% if item.caseCoverRatio %}; aspect-ratio: {{ item.caseCoverRatio }}{% endif %}">
       <img src="{{ item.cover }}" alt="{{ item.title }}" style="object-position: {{ item.coverPos }}">
     </div>
   </div>
