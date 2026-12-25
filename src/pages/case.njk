@@ -38,10 +38,62 @@ eleventyComputed:
   </header>
 
   <div class="container">
-    <div class="case__cover" style="view-transition-name: cover-{{ item.slug }}">
+    <div class="case__cover" style="view-transition-name: cover-{{ item.slug }}{% if item.caseCoverRatio %}; aspect-ratio: {{ item.caseCoverRatio }}{% endif %}">
       <img src="{{ item.cover }}" alt="{{ item.title }}" style="object-position: {{ item.coverPos }}">
     </div>
   </div>
+
+  {%- if c.test %}
+  {#- Проверка на ИИ-персонах: замеры, что изменено, чего тест не показывает (Raum & Form) -#}
+  {%- set ts = c.test -%}
+  {%- set synthers = '<a href="https://synthers.ai" target="_blank" rel="noopener">Synthers AI</a>' -%}
+  <section class="container case__section ptest" aria-labelledby="ptest-title">
+    <div class="case__grid">
+      <p class="mono accent case__side">{{ ts.label }}</p>
+      <div class="ptest__main">
+        <h2 class="ptest__title" id="ptest-title">{{ ts.title }}</h2>
+        {%- for par in ts.intro %}
+        <p>{{ par | replace("{link}", synthers) | safe }}</p>
+        {%- endfor %}
+        <table class="ptest__table">
+          <caption>{{ ts.table.caption }}</caption>
+          <thead><tr>{% for h in ts.table.head %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+          <tbody>
+            {%- for r in ts.table.rows %}
+            <tr>{% for cell in r %}{% if loop.first %}<th scope="row">{{ cell }}</th>{% else %}<td>{{ cell }}</td>{% endif %}{% endfor %}</tr>
+            {%- endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="case__grid">
+      <div class="ptest__main">
+        <h3 class="ptest__subtitle">{{ ts.changesTitle }}</h3>
+        <dl class="ptest__list">
+          {%- for ch in ts.changes %}
+          <div><dt>{{ ch.title }}</dt><dd>{{ ch.text }}</dd></div>
+          {%- endfor %}
+        </dl>
+        <p class="soft">{{ ts.after }}</p>
+      </div>
+    </div>
+    <figure class="ptest__figure">
+      <picture>
+        <source media="(max-width: 860px)" srcset="/assets/img/raum-form/delivery-switzerland-mobile.webp" width="1060" height="560">
+        <img src="/assets/img/raum-form/delivery-switzerland.webp" width="2000" height="1097" alt="{{ ts.imgAlt }}" loading="lazy" decoding="async">
+      </picture>
+      <figcaption class="mono mono--plain soft">{{ ts.imgCaption }}</figcaption>
+    </figure>
+    <div class="case__grid">
+      <div class="ptest__main">
+        <h3 class="ptest__subtitle">{{ ts.limitsTitle }}</h3>
+        {%- for par in ts.limits %}
+        <p>{{ par }}</p>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+  {%- endif %}
 
   {%- if item.playground %}
   {#- Product UI playground (выключена: в Cohorta её заменил слайдер «прототип → продукт»): настоящие переключатели роли, темы и состояния -#}

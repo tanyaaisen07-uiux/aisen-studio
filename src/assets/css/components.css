@@ -922,3 +922,28 @@ main a:hover, .site-footer a:hover, .link-plain:hover { color: var(--blue); }
 /* Без нумерации 01, 02, 03: колонка под номер в инструментах убрана */
 .tools__row { grid-template-columns: 16rem minmax(0, 1fr); }
 @media (max-width: 860px) { .tools__row { grid-template-columns: 1fr; } }
+
+/* ---------- Проверка на ИИ-персонах (кейс Raum & Form) ---------- */
+.card__extra--case { margin-right: var(--space-5); }
+.ptest__main { grid-column: 4 / span 7; display: grid; gap: var(--space-5); }
+.ptest__main a { color: var(--color-accent); }
+.ptest__title { font-size: var(--fs-h3); line-height: var(--lh-heading); font-weight: 700; }
+.ptest__subtitle { font-size: var(--fs-h4); line-height: 1.2; font-weight: 700; }
+.ptest__table { width: 100%; border-collapse: collapse; margin-top: var(--space-4); font-variant-numeric: tabular-nums; }
+.ptest__table caption { text-align: left; padding-bottom: var(--space-3); font-size: var(--fs-small); color: var(--color-ink-soft); }
+.ptest__table th, .ptest__table td { padding: var(--space-3) var(--space-3) var(--space-3) 0; text-align: left; border-top: 1px solid var(--color-rule-soft); vertical-align: top; }
+.ptest__table thead th { white-space: nowrap; border-top-color: var(--color-rule); font-size: var(--fs-small); font-weight: 400; color: var(--color-ink-soft); }
+.ptest__table tbody th { font-weight: 400; }
+.ptest__table td { font-weight: 600; }
+.ptest__table tbody tr:last-child > * { border-bottom: 1px solid var(--color-rule); }
+.ptest__list { margin: 0; border-top: 1px solid var(--color-rule); }
+.ptest__list > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-5); padding: var(--space-4) 0; border-bottom: 1px solid var(--color-rule-soft); }
+.ptest__list dt { font-weight: 600; }
+.ptest__list dd { margin: 0; color: var(--color-ink-soft); }
+.ptest__figure { margin: 0 0 var(--space-8); display: grid; gap: var(--space-3); }
+.ptest__figure img { display: block; width: 100%; height: auto; border: 1px solid var(--color-rule-soft); border-radius: var(--radius-lg); }
+@media (max-width: 860px) {
+  .ptest__main { grid-column: 1 / -1; }
+  .ptest__table th, .ptest__table td { padding-right: var(--space-2); }
+  .ptest__list > div { grid-template-columns: 1fr; gap: var(--space-2); }
+}
