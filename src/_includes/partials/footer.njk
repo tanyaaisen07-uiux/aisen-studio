@@ -5,7 +5,7 @@
     {%- if site.languages.length > 1 %}
     <span class="lang-switch lang-switch--inline">
       {%- for l in site.languages %}
-      {%- if l == lang %}<span class="is-active">{{ l | upper }}</span>{% else %}<a href="{{ page.url | swapLang(l) }}" hreflang="{{ l }}" data-lang-switch="{{ l }}">{{ l | upper }}</a>{% endif %}
+      {%- if l == lang %}<span class="is-active">{{ l | upper }}</span>{% else %}<a href="{{ (page.url | swapLang(l)) if (not entry.langs or l in entry.langs) else ('/' + l + '/work/') }}" hreflang="{{ l }}" data-lang-switch="{{ l }}">{{ l | upper }}</a>{% endif %}
       {%- if not loop.last %}<span aria-hidden="true">·</span>{% endif %}
       {%- endfor %}
     </span>

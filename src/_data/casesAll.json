@@ -32,6 +32,159 @@
       "en": "concept project, furniture marketplace",
       "es": "proyecto conceptual, marketplace de muebles",
       "ru": "концепт-проект, маркетплейс мебели"
+    },
+    "casePage": true,
+    "case": {
+      "en": {
+        "label": "Case · Web · E-commerce",
+        "platform": "Clickable web prototype",
+        "role": "UX/UI design, prototype, AI persona testing",
+        "lead": "A concept marketplace for collectible furniture from 1950 to 1990: catalogue, product pages, reservation and checkout. This page shows how testing with AI personas helped make buying feel safer.",
+        "cardLink": "How I tested it",
+        "test": {
+          "label": "Before and after",
+          "title": "Testing trust with AI personas",
+          "intro": [
+            "Buying a €4,800 sofa from an unknown shop takes trust. To look for weak spots, I tested the prototype with {link}, a tool where AI personas go through a site and report what stops them.",
+            "The toughest one was Marc, a cautious buyer in Zurich. His goal: find a sofa, check what protects him if something goes wrong, and work out the full cost delivered to Switzerland."
+          ],
+          "table": {
+            "caption": "Marc's risk score out of 100. Lower is better.",
+            "head": [
+              "Device",
+              "16 Dec",
+              "17 Dec",
+              "25 Dec"
+            ],
+            "rows": [
+              [
+                "Desktop",
+                "95",
+                "35",
+                "40"
+              ],
+              [
+                "Mobile",
+                "95",
+                "25",
+                "25"
+              ],
+              [
+                "Critical findings",
+                "Yes",
+                "None",
+                "None"
+              ]
+            ]
+          },
+          "changesTitle": "What stopped him, and what I changed",
+          "changes": [
+            {
+              "title": "Unfinished promises",
+              "text": "Transit insurance was marked “planned”, return terms “draft”, the authenticity check “pending”. On mobile he left at step four. I replaced the placeholders with clear terms."
+            },
+            {
+              "title": "Unclear damage cover",
+              "text": "I spelled out that signing for delivery doesn't end the cover: the buyer has 48 hours to inspect the piece."
+            },
+            {
+              "title": "Hidden return rule",
+              "text": "I moved the 14-day return right to the product page."
+            },
+            {
+              "title": "A demo button over the delivery terms",
+              "text": "The last run caught it on desktop. I moved it."
+            },
+            {
+              "title": "No delivered total",
+              "text": "Marc had to work out the cost to Switzerland himself. I added a delivered total for all four countries with fixed delivery prices, including an estimate of Swiss import VAT, and explained delivery inside and outside the EU."
+            }
+          ],
+          "after": "The last two fixes came after the 25 December run, so the scores don't include them. One finding stays open: the catalogue has only one sofa.",
+          "imgAlt": "Raum & Form product page with Switzerland selected: about €5,762 estimated total delivered",
+          "imgCaption": "Product page now: choose Switzerland and the delivered total appears, about €5,762.",
+          "limitsTitle": "What this does and doesn't show",
+          "limits": [
+            "These are AI personas, not real customers, and each score comes from a single run. They helped me find gaps in the content, but they don't predict sales. The next step would be testing with real buyers.",
+            "Raum & Form is a concept project. Synthers AI provided the test credits."
+          ]
+        }
+      },
+      "ru": {
+        "label": "Кейс · Веб · E-commerce",
+        "platform": "Кликабельный веб-прототип",
+        "role": "UX/UI-дизайн, прототип, проверка на ИИ-персонах",
+        "lead": "Концепт маркетплейса коллекционной мебели 1950–1990-х: каталог, карточки товаров, бронь и оформление заказа. Здесь показано, как проверка на ИИ-персонах помогла сделать покупку понятнее и спокойнее.",
+        "cardLink": "Как я тестировала",
+        "test": {
+          "label": "До и после",
+          "title": "Проверка доверия с помощью ИИ-персон",
+          "intro": [
+            "Чтобы купить диван за €4 800 в незнакомом магазине, нужно ему доверять. Слабые места я искала с помощью {link}: ИИ-персоны проходят сайт и рассказывают, что их останавливает.",
+            "Самым строгим был Марк, осторожный покупатель из Цюриха. Его задача: найти диван, понять, как он защищён, если что-то пойдёт не так, и посчитать полную стоимость с доставкой в Швейцарию."
+          ],
+          "table": {
+            "caption": "Оценка риска Марка из 100. Чем ниже, тем лучше.",
+            "head": [
+              "Устройство",
+              "16 дек",
+              "17 дек",
+              "25 дек"
+            ],
+            "rows": [
+              [
+                "Компьютер",
+                "95",
+                "35",
+                "40"
+              ],
+              [
+                "Телефон",
+                "95",
+                "25",
+                "25"
+              ],
+              [
+                "Критические замечания",
+                "Есть",
+                "Нет",
+                "Нет"
+              ]
+            ]
+          },
+          "changesTitle": "Что его останавливало и что я изменила",
+          "changes": [
+            {
+              "title": "Незаконченные обещания",
+              "text": "Страховка была «planned», условия возврата «draft», проверка подлинности «pending». На телефоне он ушёл на четвёртом шаге. Я заменила заглушки понятными условиями."
+            },
+            {
+              "title": "Неясная защита от повреждений",
+              "text": "Уточнила: подпись при получении не отменяет страховку, на осмотр есть 48 часов."
+            },
+            {
+              "title": "Спрятанное правило возврата",
+              "text": "Вынесла право на возврат за 14 дней на страницу товара."
+            },
+            {
+              "title": "Кнопка прототипа поверх условий доставки",
+              "text": "Её заметил последний прогон на компьютере. Я её передвинула."
+            },
+            {
+              "title": "Не было итога с доставкой",
+              "text": "Стоимость до Швейцарии Марку приходилось считать самому. Я добавила итог с доставкой для всех четырёх стран с фиксированной ценой, включая примерный ввозной налог Швейцарии, и объяснила доставку внутри и вне ЕС."
+            }
+          ],
+          "after": "Последние две правки сделаны после прогона 25 декабря, в оценках их нет. Одно замечание осталось открытым: в каталоге только один диван.",
+          "imgAlt": "Страница товара Raum & Form с выбранной Швейцарией: примерный итог с доставкой €5 762",
+          "imgCaption": "Страница товара сейчас: при выборе Швейцарии виден итог с доставкой, около €5 762.",
+          "limitsTitle": "О чём это говорит, а о чём нет",
+          "limits": [
+            "Это ИИ-персоны, а не живые покупатели, и каждая оценка получена за один прогон. Они помогли найти пробелы в текстах, но продажи не предсказывают. Следующим шагом был бы тест с реальными покупателями.",
+            "Raum & Form это концепт. Кредиты на тесты предоставил Synthers AI."
+          ]
+        }
+      }
     }
   },
   {

@@ -27,7 +27,7 @@
         {%- if l == lang %}
         <span class="lang-switch__item is-active" aria-current="true">{{ l | upper }}</span>
         {%- else %}
-        <a class="lang-switch__item" href="{{ page.url | swapLang(l) }}" hreflang="{{ l }}" lang="{{ l }}" data-lang-switch="{{ l }}">{{ l | upper }}</a>
+        <a class="lang-switch__item" href="{{ (page.url | swapLang(l)) if (not entry.langs or l in entry.langs) else ('/' + l + '/work/') }}" hreflang="{{ l }}" lang="{{ l }}" data-lang-switch="{{ l }}">{{ l | upper }}</a>
         {%- endif %}
         {%- endfor %}
       </div>
