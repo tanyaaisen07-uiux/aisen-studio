@@ -243,7 +243,7 @@ eleventyComputed:
   {%- endif %}
 
   {%- set n = entry.next %}
-  <a class="case-next" href="{{ (home + 'work/' + n.slug + '/') if n.hasCase else (home + 'work/') }}" data-track="project_open" data-track-label="next_{{ n.slug }}">
+  <a class="case-next" href="{{ (home + 'work/' + n.slug + '/') if (n | opensCase(lang)) else (home + 'work/') }}" data-track="project_open" data-track-label="next_{{ n.slug }}">
     <span class="container case-next__inner">
       <span class="case-next__text">
         <span class="mono on-dark-soft">{{ t.case.next }}</span>

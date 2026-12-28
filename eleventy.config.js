@@ -11,6 +11,9 @@ export default function (eleventyConfig) {
     (url || "/").replace(/^\/(en|ru|es)\//, `/${to}/`)
   );
 
+  // Ведёт ли карточка на страницу кейса: только если она есть на этом языке, иначе на живой сайт
+  eleventyConfig.addFilter("opensCase", (item, lang) => Boolean((item.hasCase || item.casePage) && item.case && item.case[lang]));
+
   eleventyConfig.addFilter("year", () => new Date().getFullYear());
 
   return {
