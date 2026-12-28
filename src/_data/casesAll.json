@@ -41,7 +41,6 @@
         "platform": "Clickable web prototype",
         "role": "UX/UI design, prototype, AI persona testing",
         "lead": "A concept marketplace for collectible furniture from 1950 to 1990: catalogue, product pages, reservation and checkout. This page shows how testing with AI personas helped make buying feel safer.",
-        "cardLink": "How I tested it",
         "test": {
           "label": "Before and after",
           "title": "Testing trust with AI personas",
@@ -116,7 +115,6 @@
         "platform": "Кликабельный веб-прототип",
         "role": "UX/UI-дизайн, прототип, проверка на ИИ-персонах",
         "lead": "Концепт маркетплейса коллекционной мебели 1950–1990-х: каталог, карточки товаров, бронь и оформление заказа. Здесь показано, как проверка на ИИ-персонах помогла сделать покупку понятнее и спокойнее.",
-        "cardLink": "Как я тестировала",
         "test": {
           "label": "До и после",
           "title": "Проверка доверия с помощью ИИ-персон",

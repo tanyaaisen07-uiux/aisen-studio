@@ -924,7 +924,6 @@ main a:hover, .site-footer a:hover, .link-plain:hover { color: var(--blue); }
 @media (max-width: 860px) { .tools__row { grid-template-columns: 1fr; } }
 
 /* ---------- Проверка на ИИ-персонах (кейс Raum & Form) ---------- */
-.card__extra--case { margin-right: var(--space-5); }
 .ptest__main { grid-column: 4 / span 7; display: grid; gap: var(--space-5); }
 .ptest__main a { color: var(--color-accent); }
 .ptest__title { font-size: var(--fs-h3); line-height: var(--lh-heading); font-weight: 700; }

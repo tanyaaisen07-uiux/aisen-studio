@@ -85,11 +85,11 @@ eleventyComputed:
   {#- Список проектов: название * контекст, год. При наведении рядом с годом появляется превью -#}
   <ul class="plist" role="list">
     {%- for item in cases %}
-    {%- set href = (home + "work/" + item.slug + "/") if item.hasCase else item.live %}
+    {%- set href = (home + "work/" + item.slug + "/") if (item | opensCase(lang)) else item.live %}
     <li>
-      <a class="plist__row" href="{{ href }}"{% if not item.hasCase %} target="_blank" rel="noopener"{% endif %}
-         data-track="{{ 'project_open' if item.hasCase else 'live_demo_open' }}" data-track-label="{{ item.slug }}">
-        <span class="plist__title">{{ item.title }}{% if item.tagline %}<span class="plist__sep" aria-hidden="true">*</span><span class="plist__ctx">{{ item.tagline[lang] }}</span>{% endif %}{% if not item.hasCase %} ↗{% endif %}</span>
+      <a class="plist__row" href="{{ href }}"{% if not (item | opensCase(lang)) %} target="_blank" rel="noopener"{% endif %}
+         data-track="{{ 'project_open' if (item | opensCase(lang)) else 'live_demo_open' }}" data-track-label="{{ item.slug }}">
+        <span class="plist__title">{{ item.title }}{% if item.tagline %}<span class="plist__sep" aria-hidden="true">*</span><span class="plist__ctx">{{ item.tagline[lang] }}</span>{% endif %}{% if not (item | opensCase(lang)) %} ↗{% endif %}</span>
         <span class="plist__thumb" aria-hidden="true"><img src="{{ item.cover }}" alt="" loading="lazy" decoding="async" style="object-position: {{ item.coverPos }}"></span>
         <span class="plist__year mono mono--plain">{{ item.year }}</span>
       </a>
@@ -122,8 +122,8 @@ eleventyComputed:
         <div class="expertise__projects">
           {%- for slug in tab.projects %}
           {%- for item in cases %}{% if item.slug == slug %}
-          {%- set href = (home + "work/" + item.slug + "/") if item.hasCase else item.live %}
-          <a class="chip chip--dark" href="{{ href }}"{% if not item.hasCase %} target="_blank" rel="noopener"{% endif %}>{{ item.title }} ↗</a>
+          {%- set href = (home + "work/" + item.slug + "/") if (item | opensCase(lang)) else item.live %}
+          <a class="chip chip--dark" href="{{ href }}"{% if not (item | opensCase(lang)) %} target="_blank" rel="noopener"{% endif %}>{{ item.title }} ↗</a>
           {%- endif %}{% endfor %}
           {%- endfor %}
         </div>
